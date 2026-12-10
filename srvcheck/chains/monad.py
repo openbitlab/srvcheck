@@ -128,9 +128,7 @@ class TaskMonadTimeoutDetection(Task):
         for fields in events:
             event_type = fields.get("message", "")
             author = fields.get("author", fields.get("validator", ""))
-            round_num = fields.get(
-                "round", fields.get("height", fields.get("round_number"))
-            )
+            round_num = fields.get("round", fields.get("height", fields.get("round_number")))
 
             if not self._dedupe(event_type, round_num):
                 continue
@@ -172,9 +170,7 @@ class TaskMonadTimeoutDetection(Task):
 
 class TaskMonadBlockProductionReport(Task):
     def __init__(self, services, checkEvery=minutes(10), notifyEvery=hours(1)):
-        super().__init__(
-            "TaskMonadBlockProductionReport", services, checkEvery, notifyEvery
-        )
+        super().__init__("TaskMonadBlockProductionReport", services, checkEvery, notifyEvery)
         self.currentEpoch = None
         self.reportedEpoch = None
         self.lastRound = None
@@ -245,11 +241,7 @@ class TaskMonadBlockProductionReport(Task):
                 self.totalBlocks += 1
                 if author:
                     self.authors.add(author.lower())
-                if (
-                    author
-                    and validator_addr
-                    and author.lower() == validator_addr.lower()
-                ):
+                if author and validator_addr and author.lower() == validator_addr.lower():
                     self.produced += 1
 
             if round_num is not None:
